@@ -1,0 +1,56 @@
+{
+  "baseline": {
+    "cases": 80,
+    "correct_routes": 58,
+    "cost": 110,
+    "routed": 80,
+    "supported_deferred": 0,
+    "threshold": 0.0,
+    "unsupported_deferred": 0,
+    "wrong_routes": 22
+  },
+  "contracts": {
+    "invalid_blocked": 128,
+    "records": 16,
+    "retries_ignored": 16,
+    "valid": 16
+  },
+  "languages": {
+    "en": {
+      "cases": 40,
+      "correct_routes": 23,
+      "cost": 19,
+      "routed": 25,
+      "supported_deferred": 9,
+      "threshold": 0.6,
+      "unsupported_deferred": 6,
+      "wrong_routes": 2
+    },
+    "es": {
+      "cases": 40,
+      "correct_routes": 27,
+      "cost": 5,
+      "routed": 27,
+      "supported_deferred": 5,
+      "threshold": 0.6,
+      "unsupported_deferred": 8,
+      "wrong_routes": 0
+    }
+  },
+  "policy": {
+    "cases": 80,
+    "correct_routes": 50,
+    "cost": 24,
+    "routed": 52,
+    "supported_deferred": 14,
+    "threshold": 0.6,
+    "unsupported_deferred": 14,
+    "wrong_routes": 2
+  },
+  "size": {
+    "dev": 50,
+    "test": 80,
+    "train": 128
+  },
+  "wrong_cost": 5
+}

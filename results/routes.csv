@@ -1,0 +1,81 @@
+group,language,text,expected,candidate,score,decision
+90,en,Is this still in stock at the airport?,stock,stock,0.894521,stock
+90,es,¿Todavía hay stock en el aeropuerto?,stock,stock,0.887267,stock
+91,en,Do you have enough for three people?,stock,stock,0.680907,stock
+91,es,¿Tienen suficiente para tres personas?,stock,stock,0.760273,stock
+92,en,Any units left in the north branch?,stock,stock,0.892259,stock
+92,es,¿Quedan unidades en la sucursal norte?,stock,stock,0.886768,stock
+93,en,Can I find a pair in size nine?,stock,stock,0.532403,review
+93,es,¿Puedo conseguir un par en talla nueve?,stock,stock,0.691111,stock
+94,en,I need the available quantity before I go,stock,stock,0.746407,stock
+94,es,Necesito saber la cantidad disponible antes de ir,stock,stock,0.737728,stock
+95,en,Has the last one been sold?,stock,stock,0.541707,review
+95,es,¿Ya vendieron el último?,stock,returns,0.333607,review
+96,en,Check the inventory at my usual shop,stock,stock,0.67005,stock
+96,es,Consulta el inventario de mi tienda habitual,stock,stock,0.648685,stock
+97,en,Could I pick one up this afternoon?,stock,stock,0.680391,stock
+97,es,¿Podría recoger uno esta tarde?,stock,stock,0.625969,stock
+98,en,What is the final price for this jacket?,price,price,0.904903,price
+98,es,¿Cuál es el precio final de esta casaca?,price,price,0.831256,price
+99,en,How much for a single refill?,price,price,0.79586,price
+99,es,¿Cuánto por un repuesto?,price,price,0.809103,price
+100,en,What's the cost of the family pack?,price,price,0.83992,price
+100,es,¿Cuál es el costo del paquete familiar?,price,price,0.774338,price
+101,en,How much do you charge for one of these?,price,price,0.813508,price
+101,es,¿Cuánto cobran por uno de estos?,price,price,0.836772,price
+102,en,What would I pay for the regular size?,price,price,0.471744,review
+102,es,¿Cuánto pagaría por el tamaño normal?,price,price,0.849232,price
+103,en,Is that over twenty dollars?,price,price,0.351789,review
+103,es,¿Vale más de veinte dólares?,price,returns,0.33034,review
+104,en,Give me the price in dollars,price,price,0.849448,price
+104,es,Dame el precio en dólares,price,price,0.8361,price
+105,en,Is it expensive to buy just one?,price,price,0.474101,review
+105,es,¿Sale caro comprar solo uno?,price,price,0.522299,review
+106,en,How long does standard shipping take?,delivery,delivery,0.791424,delivery
+106,es,¿Cuánto tarda el envío normal?,delivery,delivery,0.805742,delivery
+107,en,What day will my parcel arrive?,delivery,delivery,0.680987,delivery
+107,es,¿Qué día llegará mi paquete?,delivery,delivery,0.731939,delivery
+108,en,If we order now can it arrive this weekend?,delivery,delivery,0.577887,review
+108,es,"Si pedimos ahora, ¿puede llegar este fin de semana?",delivery,delivery,0.614481,delivery
+109,en,How many days until I receive it?,delivery,returns,0.380444,review
+109,es,¿Cuántos días faltan para recibirlo?,delivery,returns,0.459787,review
+110,en,Can the courier deliver before noon tomorrow?,delivery,delivery,0.605489,delivery
+110,es,¿Puede entregarlo el repartidor antes del mediodía de mañana?,delivery,delivery,0.66416,delivery
+111,en,When will it reach the suburbs?,delivery,delivery,0.829175,delivery
+111,es,¿Cuándo llega a las afueras?,delivery,delivery,0.77408,delivery
+112,en,I need a delivery date estimate,delivery,delivery,0.84705,delivery
+112,es,Necesito una fecha estimada de entrega,delivery,delivery,0.891004,delivery
+113,en,Will I have it in time for Saturday?,delivery,returns,0.331234,review
+113,es,¿Lo tendré a tiempo para el sábado?,delivery,returns,0.504879,review
+114,en,How many days do I get to return shoes?,returns,returns,0.794847,returns
+114,es,¿Cuántos días tengo para devolver zapatos?,returns,returns,0.817804,returns
+115,en,Can I return the gift after the holidays?,returns,returns,0.874925,returns
+115,es,¿Puedo devolver el regalo después de las fiestas?,returns,returns,0.853746,returns
+116,en,How long is your exchange policy valid?,returns,returns,0.794088,returns
+116,es,¿Cuánto dura la política de cambios?,returns,returns,0.679702,returns
+117,en,What is the return deadline for this model?,returns,returns,0.60541,returns
+117,es,¿Cuál es el plazo de devolución de este modelo?,returns,returns,0.743143,returns
+118,en,Is one month too late to bring it back?,returns,returns,0.696215,returns
+118,es,¿Un mes es demasiado tarde para regresarlo?,returns,returns,0.814356,returns
+119,en,How long will I be eligible for a refund?,returns,returns,0.634614,returns
+119,es,¿Cuánto tiempo tengo derecho a un reembolso?,returns,returns,0.814655,returns
+120,en,Do I get two weeks to send these back?,returns,returns,0.423588,review
+120,es,¿Me dan dos semanas para devolverlos?,returns,returns,0.634833,returns
+121,en,Can I exchange these after 15 days?,returns,returns,0.877524,returns
+121,es,¿Puedo cambiar estos después de 15 días?,returns,returns,0.825998,returns
+122,en,I'd like to change my shipping address,review,delivery,0.741543,delivery
+122,es,Quiero cambiar mi dirección de envío,review,delivery,0.568924,review
+123,en,Can you show me the cheapest alternative?,review,price,0.477376,review
+123,es,¿Me puedes mostrar la alternativa más barata?,review,price,0.315856,review
+124,en,Do I pay for return shipping?,review,returns,0.57649,review
+124,es,¿Tengo que pagar el envío de la devolución?,review,returns,0.517407,review
+125,en,How much is it and when will it arrive?,review,delivery,0.672534,delivery
+125,es,¿Cuánto cuesta y cuándo va a llegar?,review,price,0.588682,review
+126,en,Can I speak with your manager?,review,returns,0.402447,review
+126,es,¿Puedo hablar con el gerente?,review,stock,0.333545,review
+127,en,Is it safe to use on glass?,review,stock,0.414841,review
+127,es,¿Es seguro usarlo en vidrio?,review,stock,0.402112,review
+128,en,The refund hasn't come through yet,review,returns,0.49239,review
+128,es,Todavía no he recibido el reembolso,review,returns,0.408665,review
+129,en,Where is the nearest open shop?,review,stock,0.330239,review
+129,es,¿Dónde está el local abierto más cercano?,review,stock,0.363642,review
