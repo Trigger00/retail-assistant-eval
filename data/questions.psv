@@ -1,0 +1,130 @@
+split|intent|en|es
+train|stock|Are there any left at this store?|¿Quedan unidades en esta tienda?
+train|stock|Do you have this in stock?|¿Tienen esto en stock?
+train|stock|Which branches still carry it?|¿Qué sucursales aún lo tienen?
+train|stock|How many boxes are available?|¿Cuántas cajas hay disponibles?
+train|stock|Can I pick up two today?|¿Puedo recoger dos hoy?
+train|stock|Is the blue one sold out?|¿Se agotó el azul?
+train|stock|Please check inventory|Revisa el inventario por favor
+train|stock|I need to know if it's available|Quiero saber si está disponible
+train|stock|Do you still have the smaller size?|¿Aún tienen la talla pequeña?
+train|stock|Look up the store quantity|Consulta la cantidad en tienda
+train|stock|Is any stock left nearby?|¿Queda alguna unidad cerca?
+train|stock|Can I get one at the branch?|¿Puedo conseguir uno en la sucursal?
+train|stock|Is there enough for eight orders?|¿Hay suficiente para ocho pedidos?
+train|stock|Check if this product is on the shelf|Verifica si hay este producto en la tienda
+train|stock|Show units on hand|Muéstrame las existencias
+train|stock|In stock or all gone?|¿Hay stock o se acabó?
+train|price|How much does it cost?|¿Cuánto cuesta?
+train|price|What is the current price?|¿Cuál es el precio actual?
+train|price|Give me the total for one|Dame el total por uno
+train|price|How much will I pay today?|¿Cuánto pago hoy?
+train|price|Show me the sale price|Muéstrame el precio de oferta
+train|price|What are you charging for this?|¿Cuánto cobran por esto?
+train|price|How much is this model?|¿Cuánto vale este modelo?
+train|price|Can you confirm the amount?|¿Puedes confirmar el monto?
+train|price|I want to check the item price|Quiero consultar el precio del artículo
+train|price|What will that cost me?|¿Cuánto me va a costar?
+train|price|Tell me the price including tax|Dime el precio con impuestos
+train|price|How expensive is the large pack?|¿Qué tan caro es el paquete grande?
+train|price|What does one unit go for?|¿A cuánto sale una unidad?
+train|price|What is the retail price of this?|¿Cuál es el precio de venta?
+train|price|What's the cost per box?|¿Cuál es el costo por caja?
+train|price|How much is one bottle?|¿Cuánto cuesta una botella?
+train|delivery|How many days does delivery take?|¿Cuántos días tarda la entrega?
+train|delivery|When will it arrive?|¿Cuándo llegará?
+train|delivery|Can this be delivered tomorrow?|¿Pueden entregarlo mañana?
+train|delivery|What's the estimated arrival date?|¿Cuál es la fecha estimada de llegada?
+train|delivery|How long is shipping?|¿Cuánto tarda el envío?
+train|delivery|When can I expect my package?|¿Cuándo recibiré mi paquete?
+train|delivery|How soon can you deliver this?|¿Qué tan pronto lo pueden entregar?
+train|delivery|Will it get here next week?|¿Llegará la semana próxima?
+train|delivery|Does shipping take a week?|¿El envío se demora una semana?
+train|delivery|Can I get it delivered by Friday?|¿Me lo pueden entregar el viernes?
+train|delivery|Give me a delivery estimate in days|Dame el plazo de entrega en días
+train|delivery|When would the parcel reach me?|¿Cuándo me llegaría el pedido?
+train|delivery|What is the usual transit time?|¿Cuál es el tiempo de tránsito habitual?
+train|delivery|When do you ship to this address?|¿Cuándo despachan a esta dirección?
+train|delivery|If I order today when will it come?|Si pido hoy, ¿cuándo llega?
+train|delivery|What is the delivery time?|¿Cuál es el tiempo de entrega?
+train|returns|How long do I have to return it?|¿Cuánto tiempo tengo para devolverlo?
+train|returns|What's your return window?|¿Cuál es el plazo de devolución?
+train|returns|Can I bring it back after a week?|¿Puedo regresarlo después de una semana?
+train|returns|When does the refund period expire?|¿Cuándo vence el periodo de reembolso?
+train|returns|How many days can I keep it before returning?|¿Cuántos días puedo tenerlo antes de devolverlo?
+train|returns|What is the deadline for returns?|¿Cuál es la fecha límite para devoluciones?
+train|returns|How long are exchanges allowed?|¿Cuánto tiempo aceptan cambios?
+train|returns|Can I return it next month?|¿Puedo devolverlo el próximo mes?
+train|returns|How much time do I have for an exchange?|¿Cuánto tiempo tengo para un cambio?
+train|returns|Is there a time limit for sending it back?|¿Hay un límite para regresarlo?
+train|returns|When can I still return this purchase?|¿Hasta cuándo puedo devolver esta compra?
+train|returns|Do you accept returns after ten days?|¿Aceptan devoluciones después de diez días?
+train|returns|Tell me the exchange period|Dime el plazo de cambio
+train|returns|How long can I get a refund?|¿Hasta cuándo puedo pedir un reembolso?
+train|returns|Is the return policy thirty days?|¿La política de devolución es de treinta días?
+train|returns|What is the last day to bring it back?|¿Cuál es el último día para devolverlo?
+dev|stock|Any more of these in stock downtown?|¿Tienen más de estos en el local del centro?
+dev|stock|Are five still available?|¿Quedan cinco disponibles?
+dev|stock|Do you have any here?|¿Hay alguno aquí?
+dev|stock|How many are in inventory now?|¿Cuántos quedan en inventario ahora?
+dev|stock|Would I find one at the mall?|¿Encontraría uno en el centro comercial?
+dev|price|How much would that be?|¿En cuánto quedaría?
+dev|price|Can you tell me what this costs?|¿Puedes decirme cuánto cuesta esto?
+dev|price|Check the price for the green one|Revisa el precio del verde
+dev|price|What do I owe for that?|¿Cuánto debo pagar por eso?
+dev|price|Show today's unit price|Muéstrame el precio unitario de hoy
+dev|delivery|How quickly can this arrive?|¿Con qué rapidez puede llegar?
+dev|delivery|Will the package get here by Monday?|¿El paquete llegará antes del lunes?
+dev|delivery|What's your shipping timeline?|¿Qué plazo manejan para el envío?
+dev|delivery|When should I expect delivery?|¿Cuándo debería recibir la entrega?
+dev|delivery|How long would it take to get to my house?|¿En cuánto tiempo llega a mi casa?
+dev|returns|How many days are allowed for an exchange?|¿Cuántos días dan para hacer un cambio?
+dev|returns|Can this go back after two weeks?|¿Se puede devolver a las dos semanas?
+dev|returns|When is it too late to return this?|¿Cuándo se vence la devolución de esto?
+dev|returns|How long is the refund window?|¿Cuánto dura el periodo de reembolso?
+dev|returns|Do returns have a deadline?|¿Las devoluciones tienen fecha límite?
+dev|review|Does it come in other colors?|¿Viene en otros colores?
+dev|review|Please cancel my purchase|Cancela mi compra por favor
+dev|review|Can I pay with a voucher?|¿Puedo pagar con un vale?
+dev|review|What does delivery cost?|¿Cuánto cuesta el envío?
+dev|review|Is it available and what is the price?|¿Está disponible y cuál es el precio?
+test|stock|Is this still in stock at the airport?|¿Todavía hay stock en el aeropuerto?
+test|stock|Do you have enough for three people?|¿Tienen suficiente para tres personas?
+test|stock|Any units left in the north branch?|¿Quedan unidades en la sucursal norte?
+test|stock|Can I find a pair in size nine?|¿Puedo conseguir un par en talla nueve?
+test|stock|I need the available quantity before I go|Necesito saber la cantidad disponible antes de ir
+test|stock|Has the last one been sold?|¿Ya vendieron el último?
+test|stock|Check the inventory at my usual shop|Consulta el inventario de mi tienda habitual
+test|stock|Could I pick one up this afternoon?|¿Podría recoger uno esta tarde?
+test|price|What is the final price for this jacket?|¿Cuál es el precio final de esta casaca?
+test|price|How much for a single refill?|¿Cuánto por un repuesto?
+test|price|What's the cost of the family pack?|¿Cuál es el costo del paquete familiar?
+test|price|How much do you charge for one of these?|¿Cuánto cobran por uno de estos?
+test|price|What would I pay for the regular size?|¿Cuánto pagaría por el tamaño normal?
+test|price|Is that over twenty dollars?|¿Vale más de veinte dólares?
+test|price|Give me the price in dollars|Dame el precio en dólares
+test|price|Is it expensive to buy just one?|¿Sale caro comprar solo uno?
+test|delivery|How long does standard shipping take?|¿Cuánto tarda el envío normal?
+test|delivery|What day will my parcel arrive?|¿Qué día llegará mi paquete?
+test|delivery|If we order now can it arrive this weekend?|Si pedimos ahora, ¿puede llegar este fin de semana?
+test|delivery|How many days until I receive it?|¿Cuántos días faltan para recibirlo?
+test|delivery|Can the courier deliver before noon tomorrow?|¿Puede entregarlo el repartidor antes del mediodía de mañana?
+test|delivery|When will it reach the suburbs?|¿Cuándo llega a las afueras?
+test|delivery|I need a delivery date estimate|Necesito una fecha estimada de entrega
+test|delivery|Will I have it in time for Saturday?|¿Lo tendré a tiempo para el sábado?
+test|returns|How many days do I get to return shoes?|¿Cuántos días tengo para devolver zapatos?
+test|returns|Can I return the gift after the holidays?|¿Puedo devolver el regalo después de las fiestas?
+test|returns|How long is your exchange policy valid?|¿Cuánto dura la política de cambios?
+test|returns|What is the return deadline for this model?|¿Cuál es el plazo de devolución de este modelo?
+test|returns|Is one month too late to bring it back?|¿Un mes es demasiado tarde para regresarlo?
+test|returns|How long will I be eligible for a refund?|¿Cuánto tiempo tengo derecho a un reembolso?
+test|returns|Do I get two weeks to send these back?|¿Me dan dos semanas para devolverlos?
+test|returns|Can I exchange these after 15 days?|¿Puedo cambiar estos después de 15 días?
+test|review|I'd like to change my shipping address|Quiero cambiar mi dirección de envío
+test|review|Can you show me the cheapest alternative?|¿Me puedes mostrar la alternativa más barata?
+test|review|Do I pay for return shipping?|¿Tengo que pagar el envío de la devolución?
+test|review|How much is it and when will it arrive?|¿Cuánto cuesta y cuándo va a llegar?
+test|review|Can I speak with your manager?|¿Puedo hablar con el gerente?
+test|review|Is it safe to use on glass?|¿Es seguro usarlo en vidrio?
+test|review|The refund hasn't come through yet|Todavía no he recibido el reembolso
+test|review|Where is the nearest open shop?|¿Dónde está el local abierto más cercano?

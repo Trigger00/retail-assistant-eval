@@ -1,0 +1,5 @@
+{
+  "context": {"item":"tea", "site":"central", "request_id":"example-1", "question":"¿Cuánto cuesta esta caja de té?"},
+  "minute":360,
+  "proposal":{"item":"tea","site":"central","snapshot":"v17","intent":"price","value":550,"unit":"USD cents"}
+}
