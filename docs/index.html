@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Assistant Evaluation | Luis Bernabel Lozano</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font:16px/1.46 system-ui,"Segoe UI",sans-serif;background:#f6f8f8;color:#172f40;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1060px;padding:27px 32px}header,footer,.split,.filters,nav,.group,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{padding:0 0 12px;border-bottom:1px solid #455a67;font-size:14px}header strong,.eyebrow{font-size:12px;font-weight:740;text-transform:uppercase;letter-spacing:.1em;color:#006359}
+h1,h2,p,h3{margin:0}h1{font:700 clamp(30px,4.3vw,49px)/1.13 Georgia,serif;letter-spacing:-.032em;margin:21px 0 12px}
+h2{font-size:21px;letter-spacing:-.02em}h3{font-size:17px}p{color:#415765}
+#deck{font-size:17px;max-width:860px;margin-bottom:23px}
+.box{background:white;border:1px solid #d4dfe0;border-radius:8px;box-shadow:0 3px 10px #18556309;margin:0 0 20px;padding:21px 24px}
+button,select{font:inherit;font-size:14px;border:1px solid #afc0c6;border-radius:5px;background:white;color:#193748;padding:8px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:#182f40;color:white;border-color:#182f40}button:hover,select:hover{border-color:#006359}button:focus-visible,select:focus-visible{outline:3px solid #168777;outline-offset:3px}
+.group{gap:5px} .metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:16px 0}
+.metrics strong{font-size:37px;display:block;line-height:1.15;letter-spacing:-.03em} .metrics span{font-size:14px}
+.bar{display:flex;background:#dde5eb;height:20px;border-radius:2px;overflow:hidden}
+.a{color:#006259}.b{color:#9a3b12}.c{color:#475d73}
+.bar i:nth-child(1){background:#067067}.bar i:nth-child(2){background:#b8491b}.bar i:nth-child(3){background:repeating-linear-gradient(120deg,#536d81,#536d81 5px,#6a8394 5px,#6a8394 8px)}
+.explain{font-size:14px;margin-top:13px}.filters{margin:3px 0 13px}.filters span{font-size:14px;color:#405d69}.row{border-top:1px solid #d9e2e2;font-size:14px;padding:12px 0;display:grid;grid-template-columns:40px 1fr 90px 82px 110px;gap:15px}
+.row b{font-weight:650}.head{color:#536a77;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.06em;padding:8px 0}
+#examples{max-height:380px;overflow:auto} .note{padding:12px 16px;background:#e7f4f1;color:#194b46;font-size:14px;border-left:3px solid #096c62;margin-top:11px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin:22px 0 24px}
+.dual article{border-top:2px solid #203848;padding-top:11px}
+.dual p{font-size:14px;margin-top:6px}footer{border-top:1px solid #afbec1;border-bottom:none;padding:14px 0 0;color:#536a77;font-size:13px}a{color:#006359}
+#examples:focus{outline:2px solid teal}small{color:#4e6472}
+@media(max-width:730px){
+ main{padding:18px 14px}header strong{font-size:10px}header{font-size:12px}header span{flex-shrink:0}.box{padding:17px 14px}
+ .split,.filters,footer{flex-direction:column;align-items:stretch}.dual{grid-template-columns:1fr;gap:15px}
+ .metrics{gap:8px}.metrics strong{font-size:30px}.metrics span{font-size:12px;display:block}
+ .group button,.group select{flex:1;min-width:0;font-size:13px;padding:8px 6px}
+ .row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;font-size:13px}
+ .row>span:first-child{grid-area:1/1/2/2;width:24px}
+ .row>.query{grid-area:1/1/2/-1;padding-left:32px}
+ .row>span[data-caption]:before{content:attr(data-caption);display:block;color:#4b616e;font-size:11px}
+ .head{display:none}#deck{font-size:15px} h2{font-size:19px}
+}
+</style></head>
+<body><main>
+<header><strong>Retail Assistant Evaluation</strong><span>Luis Bernabel Lozano</span></header>
+<h1>When should the assistant ask for help?</h1>
+<p id="deck">The same classifier takes two approaches to 80 synthetic questions in English and Spanish. One assigns every question to a retail service. The other sends uncertain requests for review.</p>
+<section class="box"><div class="split">
+<h2>Compare routing policies</h2>
+<div class="group"><button id="all" aria-pressed="false">Route every query</button><button id="gate" aria-pressed="true">Allow review</button></div></div>
+<div class="metrics" aria-live="polite">
+<div class="a"><strong id="right"></strong><span>Correct routes</span></div>
+<div class="b"><strong id="wrong"></strong><span>Wrong routes</span></div>
+<div class="c"><strong id="held"></strong><span>Sent for review</span></div>
+</div><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="explain" id="description"></p>
+</section>
+<section class="box">
+<div class="filters">
+<h2>Inspect the decisions</h2>
+<div class="group"><select aria-label="Filter by language" id="language"><option value="all">Both languages</option><option value="en">English</option><option value="es">Spanish</option></select>
+<select aria-label="Filter by outcome" id="status"><option value="wrong">Wrong routes</option><option value="held">Sent for review</option><option value="right">Correct routes</option><option value="all">All outcomes</option></select></div>
+</div>
+<div class="row head"><span>Lang</span><span>Question</span><span>Expected</span><span>Score</span><span>Decision</span></div>
+<div tabindex="0" role="region" aria-label="Matching questions" id="examples"></div><small id="amount"></small>
+<div class="note">A confident error can survive the review rule. Asking to change a shipping address is outside the four supported services. The model still sends that request to the delivery estimator.</div>
+</section>
+<section class="dual">
+<article><h3>How the threshold was chosen</h3><p>A logistic regression classifier uses TF-IDF features from words and character sequences. It trained on 128 questions. A separate set of 50 selected a score of 0.60. The scoring rule charged five points per wrong route and one per avoidable review.</p></article>
+<article><h3>What happens before an answer is saved?</h3><p>A separate check compares structured replies with an illustrative catalog. It accepted 16 valid cases, rejected 128 deliberately flawed cases and stored 16 rows after 16 retries. This tests exact facts and duplicate handling. It cannot verify arbitrary prose.</p></article>
+</section>
+<footer><span>Independent project with AI assistance. Synthetic examples, local evaluation.</span><span><a href="https://github.com/Trigger00">GitHub profile</a>&emsp;<a href="https://www.linkedin.com/in/luis-b-aba38357/">LinkedIn</a></span></footer>
+</main>
+<script type="application/json" id="data">[{"group":90,"language":"en","text":"Is this still in stock at the airport?","expected":"stock","candidate":"stock","score":0.894521,"decision":"stock"},{"group":90,"language":"es","text":"¿Todavía hay stock en el aeropuerto?","expected":"stock","candidate":"stock","score":0.887267,"decision":"stock"},{"group":91,"language":"en","text":"Do you have enough for three people?","expected":"stock","candidate":"stock","score":0.680907,"decision":"stock"},{"group":91,"language":"es","text":"¿Tienen suficiente para tres personas?","expected":"stock","candidate":"stock","score":0.760273,"decision":"stock"},{"group":92,"language":"en","text":"Any units left in the north branch?","expected":"stock","candidate":"stock","score":0.892259,"decision":"stock"},{"group":92,"language":"es","text":"¿Quedan unidades en la sucursal norte?","expected":"stock","candidate":"stock","score":0.886768,"decision":"stock"},{"group":93,"language":"en","text":"Can I find a pair in size nine?","expected":"stock","candidate":"stock","score":0.532403,"decision":"review"},{"group":93,"language":"es","text":"¿Puedo conseguir un par en talla nueve?","expected":"stock","candidate":"stock","score":0.691111,"decision":"stock"},{"group":94,"language":"en","text":"I need the available quantity before I go","expected":"stock","candidate":"stock","score":0.746407,"decision":"stock"},{"group":94,"language":"es","text":"Necesito saber la cantidad disponible antes de ir","expected":"stock","candidate":"stock","score":0.737728,"decision":"stock"},{"group":95,"language":"en","text":"Has the last one been sold?","expected":"stock","candidate":"stock","score":0.541707,"decision":"review"},{"group":95,"language":"es","text":"¿Ya vendieron el último?","expected":"stock","candidate":"returns","score":0.333607,"decision":"review"},{"group":96,"language":"en","text":"Check the inventory at my usual shop","expected":"stock","candidate":"stock","score":0.67005,"decision":"stock"},{"group":96,"language":"es","text":"Consulta el inventario de mi tienda habitual","expected":"stock","candidate":"stock","score":0.648685,"decision":"stock"},{"group":97,"language":"en","text":"Could I pick one up this afternoon?","expected":"stock","candidate":"stock","score":0.680391,"decision":"stock"},{"group":97,"language":"es","text":"¿Podría recoger uno esta tarde?","expected":"stock","candidate":"stock","score":0.625969,"decision":"stock"},{"group":98,"language":"en","text":"What is the final price for this jacket?","expected":"price","candidate":"price","score":0.904903,"decision":"price"},{"group":98,"language":"es","text":"¿Cuál es el precio final de esta casaca?","expected":"price","candidate":"price","score":0.831256,"decision":"price"},{"group":99,"language":"en","text":"How much for a single refill?","expected":"price","candidate":"price","score":0.79586,"decision":"price"},{"group":99,"language":"es","text":"¿Cuánto por un repuesto?","expected":"price","candidate":"price","score":0.809103,"decision":"price"},{"group":100,"language":"en","text":"What's the cost of the family pack?","expected":"price","candidate":"price","score":0.83992,"decision":"price"},{"group":100,"language":"es","text":"¿Cuál es el costo del paquete familiar?","expected":"price","candidate":"price","score":0.774338,"decision":"price"},{"group":101,"language":"en","text":"How much do you charge for one of these?","expected":"price","candidate":"price","score":0.813508,"decision":"price"},{"group":101,"language":"es","text":"¿Cuánto cobran por uno de estos?","expected":"price","candidate":"price","score":0.836772,"decision":"price"},{"group":102,"language":"en","text":"What would I pay for the regular size?","expected":"price","candidate":"price","score":0.471744,"decision":"review"},{"group":102,"language":"es","text":"¿Cuánto pagaría por el tamaño normal?","expected":"price","candidate":"price","score":0.849232,"decision":"price"},{"group":103,"language":"en","text":"Is that over twenty dollars?","expected":"price","candidate":"price","score":0.351789,"decision":"review"},{"group":103,"language":"es","text":"¿Vale más de veinte dólares?","expected":"price","candidate":"returns","score":0.33034,"decision":"review"},{"group":104,"language":"en","text":"Give me the price in dollars","expected":"price","candidate":"price","score":0.849448,"decision":"price"},{"group":104,"language":"es","text":"Dame el precio en dólares","expected":"price","candidate":"price","score":0.8361,"decision":"price"},{"group":105,"language":"en","text":"Is it expensive to buy just one?","expected":"price","candidate":"price","score":0.474101,"decision":"review"},{"group":105,"language":"es","text":"¿Sale caro comprar solo uno?","expected":"price","candidate":"price","score":0.522299,"decision":"review"},{"group":106,"language":"en","text":"How long does standard shipping take?","expected":"delivery","candidate":"delivery","score":0.791424,"decision":"delivery"},{"group":106,"language":"es","text":"¿Cuánto tarda el envío normal?","expected":"delivery","candidate":"delivery","score":0.805742,"decision":"delivery"},{"group":107,"language":"en","text":"What day will my parcel arrive?","expected":"delivery","candidate":"delivery","score":0.680987,"decision":"delivery"},{"group":107,"language":"es","text":"¿Qué día llegará mi paquete?","expected":"delivery","candidate":"delivery","score":0.731939,"decision":"delivery"},{"group":108,"language":"en","text":"If we order now can it arrive this weekend?","expected":"delivery","candidate":"delivery","score":0.577887,"decision":"review"},{"group":108,"language":"es","text":"Si pedimos ahora, ¿puede llegar este fin de semana?","expected":"delivery","candidate":"delivery","score":0.614481,"decision":"delivery"},{"group":109,"language":"en","text":"How many days until I receive it?","expected":"delivery","candidate":"returns","score":0.380444,"decision":"review"},{"group":109,"language":"es","text":"¿Cuántos días faltan para recibirlo?","expected":"delivery","candidate":"returns","score":0.459787,"decision":"review"},{"group":110,"language":"en","text":"Can the courier deliver before noon tomorrow?","expected":"delivery","candidate":"delivery","score":0.605489,"decision":"delivery"},{"group":110,"language":"es","text":"¿Puede entregarlo el repartidor antes del mediodía de mañana?","expected":"delivery","candidate":"delivery","score":0.66416,"decision":"delivery"},{"group":111,"language":"en","text":"When will it reach the suburbs?","expected":"delivery","candidate":"delivery","score":0.829175,"decision":"delivery"},{"group":111,"language":"es","text":"¿Cuándo llega a las afueras?","expected":"delivery","candidate":"delivery","score":0.77408,"decision":"delivery"},{"group":112,"language":"en","text":"I need a delivery date estimate","expected":"delivery","candidate":"delivery","score":0.84705,"decision":"delivery"},{"group":112,"language":"es","text":"Necesito una fecha estimada de entrega","expected":"delivery","candidate":"delivery","score":0.891004,"decision":"delivery"},{"group":113,"language":"en","text":"Will I have it in time for Saturday?","expected":"delivery","candidate":"returns","score":0.331234,"decision":"review"},{"group":113,"language":"es","text":"¿Lo tendré a tiempo para el sábado?","expected":"delivery","candidate":"returns","score":0.504879,"decision":"review"},{"group":114,"language":"en","text":"How many days do I get to return shoes?","expected":"returns","candidate":"returns","score":0.794847,"decision":"returns"},{"group":114,"language":"es","text":"¿Cuántos días tengo para devolver zapatos?","expected":"returns","candidate":"returns","score":0.817804,"decision":"returns"},{"group":115,"language":"en","text":"Can I return the gift after the holidays?","expected":"returns","candidate":"returns","score":0.874925,"decision":"returns"},{"group":115,"language":"es","text":"¿Puedo devolver el regalo después de las fiestas?","expected":"returns","candidate":"returns","score":0.853746,"decision":"returns"},{"group":116,"language":"en","text":"How long is your exchange policy valid?","expected":"returns","candidate":"returns","score":0.794088,"decision":"returns"},{"group":116,"language":"es","text":"¿Cuánto dura la política de cambios?","expected":"returns","candidate":"returns","score":0.679702,"decision":"returns"},{"group":117,"language":"en","text":"What is the return deadline for this model?","expected":"returns","candidate":"returns","score":0.60541,"decision":"returns"},{"group":117,"language":"es","text":"¿Cuál es el plazo de devolución de este modelo?","expected":"returns","candidate":"returns","score":0.743143,"decision":"returns"},{"group":118,"language":"en","text":"Is one month too late to bring it back?","expected":"returns","candidate":"returns","score":0.696215,"decision":"returns"},{"group":118,"language":"es","text":"¿Un mes es demasiado tarde para regresarlo?","expected":"returns","candidate":"returns","score":0.814356,"decision":"returns"},{"group":119,"language":"en","text":"How long will I be eligible for a refund?","expected":"returns","candidate":"returns","score":0.634614,"decision":"returns"},{"group":119,"language":"es","text":"¿Cuánto tiempo tengo derecho a un reembolso?","expected":"returns","candidate":"returns","score":0.814655,"decision":"returns"},{"group":120,"language":"en","text":"Do I get two weeks to send these back?","expected":"returns","candidate":"returns","score":0.423588,"decision":"review"},{"group":120,"language":"es","text":"¿Me dan dos semanas para devolverlos?","expected":"returns","candidate":"returns","score":0.634833,"decision":"returns"},{"group":121,"language":"en","text":"Can I exchange these after 15 days?","expected":"returns","candidate":"returns","score":0.877524,"decision":"returns"},{"group":121,"language":"es","text":"¿Puedo cambiar estos después de 15 días?","expected":"returns","candidate":"returns","score":0.825998,"decision":"returns"},{"group":122,"language":"en","text":"I'd like to change my shipping address","expected":"review","candidate":"delivery","score":0.741543,"decision":"delivery"},{"group":122,"language":"es","text":"Quiero cambiar mi dirección de envío","expected":"review","candidate":"delivery","score":0.568924,"decision":"review"},{"group":123,"language":"en","text":"Can you show me the cheapest alternative?","expected":"review","candidate":"price","score":0.477376,"decision":"review"},{"group":123,"language":"es","text":"¿Me puedes mostrar la alternativa más barata?","expected":"review","candidate":"price","score":0.315856,"decision":"review"},{"group":124,"language":"en","text":"Do I pay for return shipping?","expected":"review","candidate":"returns","score":0.57649,"decision":"review"},{"group":124,"language":"es","text":"¿Tengo que pagar el envío de la devolución?","expected":"review","candidate":"returns","score":0.517407,"decision":"review"},{"group":125,"language":"en","text":"How much is it and when will it arrive?","expected":"review","candidate":"delivery","score":0.672534,"decision":"delivery"},{"group":125,"language":"es","text":"¿Cuánto cuesta y cuándo va a llegar?","expected":"review","candidate":"price","score":0.588682,"decision":"review"},{"group":126,"language":"en","text":"Can I speak with your manager?","expected":"review","candidate":"returns","score":0.402447,"decision":"review"},{"group":126,"language":"es","text":"¿Puedo hablar con el gerente?","expected":"review","candidate":"stock","score":0.333545,"decision":"review"},{"group":127,"language":"en","text":"Is it safe to use on glass?","expected":"review","candidate":"stock","score":0.414841,"decision":"review"},{"group":127,"language":"es","text":"¿Es seguro usarlo en vidrio?","expected":"review","candidate":"stock","score":0.402112,"decision":"review"},{"group":128,"language":"en","text":"The refund hasn't come through yet","expected":"review","candidate":"returns","score":0.49239,"decision":"review"},{"group":128,"language":"es","text":"Todavía no he recibido el reembolso","expected":"review","candidate":"returns","score":0.408665,"decision":"review"},{"group":129,"language":"en","text":"Where is the nearest open shop?","expected":"review","candidate":"stock","score":0.330239,"decision":"review"},{"group":129,"language":"es","text":"¿Dónde está el local abierto más cercano?","expected":"review","candidate":"stock","score":0.363642,"decision":"review"}]</script>
+<script>
+const $=i=>document.getElementById(i),rows=JSON.parse($("data").textContent);
+let selected=true;
+function label(r){return selected?r.decision:r.candidate}
+function outcome(r){return label(r)==="review"?"held":label(r)===r.expected?"right":"wrong"}
+function render(){
+ $("all").setAttribute("aria-pressed",String(!selected));
+ $("gate").setAttribute("aria-pressed",String(selected));
+ const items=rows.filter(r=>$("language").value==="all"||$("language").value===r.language);
+ const counters={right:0,wrong:0,held:0};
+ for(const r of items)counters[outcome(r)]++;
+ const avoidable=items.filter(r=>outcome(r)==="held"&&r.expected!=="review").length;
+ ["right","wrong","held"].forEach((key,i)=>{
+   $(key).textContent=counters[key];
+   document.querySelectorAll(".bar i")[i].style.width=(100*counters[key]/items.length)+"%";
+ });
+ const sent=counters.right+counters.wrong;
+ $("description").textContent=sent+" of "+items.length+" questions routed automatically. "+(selected?avoidable+" supported requests went to review along with "+(counters.held-avoidable)+" unsupported or mixed requests.":"All questions received a route, including unsupported requests.");
+ $("examples").replaceChildren();
+ const subset=items.filter(r=>$("status").value==="all"||outcome(r)===$("status").value);
+ for(const r of subset){
+   const row=document.createElement("div");row.className="row";
+   const names=["","","Expected","Score","Decision"];
+   [r.language.toUpperCase(),r.text,r.expected,Number(r.score).toFixed(3),label(r)].forEach((v,i)=>{
+     const s=document.createElement("span");s.textContent=v;
+     if(i===1){s.className="query";s.lang=r.language}
+     if(i>=2)s.dataset.caption=names[i];
+     if(i===4){s.className={right:"a",wrong:"b",held:"c"}[outcome(r)];s.style.fontWeight="700"}
+     row.append(s);
+   });
+   $("examples").append(row);
+ }
+ $("amount").textContent=subset.length+" matching questions out of "+items.length+". Scores are model estimates.";
+ $("examples").scrollTop=0;
+}
+$("all").onclick=()=>{selected=false;render()};
+$("gate").onclick=()=>{selected=true;render()};
+$("language").onchange=render;$("status").onchange=render;
+render();
+</script></body></html>
